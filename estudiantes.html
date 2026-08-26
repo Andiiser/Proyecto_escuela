@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estudiantes - Sistema de registro institucional</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Merriweather:ital,opsz,wght@0,18..144,300..900;1,18..144,300..900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet">
+
+    <style>
+        :root{
+            --azul-principal: #1e3a8a;
+            --azul-claro: #dbeafe;
+            --gris-fondo: #f3f4f6;
+            --gris-borde: #e5e7eb;
+            --gris-texto: #6b7280;
+            --blanco: #ffffff;
+            --verde: #22c55e;
+            --verde-bg: #e7f7ed;
+            --naranja: #f97316;
+            --naranja-bg: #fff3e8;
+            --rojo: #ef4444;
+            --rojo-bg: #fdecec;
+        }
+        *{ box-sizing: border-box; }
+        body{
+            font-family:"Inter", sans-serif;
+            margin: 0;
+            background-color: var(--gris-fondo);
+            color:#111827;
+        }
+        ul{ list-style: none; padding: 0; margin: 0; }
+        a{ text-decoration: none; color: inherit; }
+
+        /* HEADER */
+        header{
+            background-color: var(--azul-principal);
+            color: white;
+            padding: 15px 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        header h1{ margin: 0; font-size: 22px; }
+        header p{ margin: 0; font-size: 14px; opacity: .9; }
+        .logo{ display: flex; align-items: center; gap: 10px; }
+        .logo h1{ margin: 0; }
+
+        /* LAYOUT */
+        .contenido{ display: flex; min-height: calc(100vh - 130px); }
+
+        /* NAV */
+        nav{
+            width: 230px;
+            background-color: white;
+            padding: 20px 12px;
+            border-right: 1px solid var(--gris-borde);
+        }
+        nav h4{
+            color: #9aa1ad;
+            text-transform: uppercase;
+            font-size: 11px;
+            letter-spacing: .06em;
+            margin: 6px 10px 10px;
+        }
+        nav ul{ margin-bottom: 22px; }
+        nav li{ margin-bottom: 2px; }
+        nav a{
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 12px;
+            border-radius: 8px;
+            font-size: 14px;
+            color: #374151;
+        }
+        nav a:hover{ background-color: #f5f6f8; }
+        nav a .material-symbols-outlined{ font-size: 20px; }
+        nav li.activo a{
+            background-color: var(--azul-claro);
+            color: var(--azul-principal);
+            font-weight: 600;
+        }
+
+        /* MAIN */
+        main{ flex: 1; padding: 28px 32px; }
+        main h2{ margin: 0 0 4px; font-size: 24px; }
+        main > p.subtitulo{ margin: 0 0 24px; color: var(--gris-texto); }
+
+        /* TOOLBAR */
+        .toolbar{
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 18px;
+            flex-wrap: wrap;
+        }
+        .buscador{
+            flex: 1;
+            min-width: 240px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: #fff;
+            border: 1px solid var(--gris-borde);
+            border-radius: 8px;
+            padding: 9px 14px;
+        }
+        .buscador input{
+            border: none;
+            outline: none;
+            font-size: 14px;
+            width: 100%;
+            background: transparent;
+            font-family: inherit;
+        }
+        .buscador .material-symbols-outlined{ color: #9aa1ad; font-size: 20px; }
+
+        .filtros{ display: flex; gap: 10px; }
+        select{
+            border: 1px solid var(--gris-borde);
+            border-radius: 8px;
+            padding: 9px 12px;
+            font-size: 14px;
+            background: #fff;
+            color: #111827;
+            font-family: inherit;
+        }
+
+        .btn-primario{
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--azul-principal);
+            color: #fff;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            white-space: nowrap;
+            font-family: inherit;
+        }
+        .btn-primario:hover{ opacity: .9; }
+        .btn-primario .material-symbols-outlined{ font-size: 18px; }
+
+        /* TARJETA / TABLA */
+        .tarjeta-tabla{
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,.06);
+            overflow: hidden;
+        }
+        table{ width: 100%; border-collapse: collapse; }
+        thead th{
+            text-align: left;
+            font-size: 12px;
+            letter-spacing: .04em;
+            color: var(--gris-texto);
+            text-transform: uppercase;
+            font-weight: 700;
+            padding: 14px 18px;
+            border-bottom: 1px solid var(--gris-borde);
+            background: #fafbfc;
+        }
+        tbody td{
+            padding: 14px 18px;
+            font-size: 14px;
+            border-bottom: 1px solid #f0f1f3;
+            vertical-align: middle;
+        }
+        tbody tr:last-child td{ border-bottom: none; }
+        tbody tr:hover{ background: #fafbfd; }
+
+        .nombre-estudiante{ font-weight: 600; }
+        .sub-estudiante{ font-size: 12px; color: var(--gris-texto); margin-top: 2px; }
+
+        .badge{
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            padding: 4px 10px;
+            border-radius: 20px;
+        }
+        .badge.ok{ background: var(--verde-bg); color: var(--verde); }
+        .badge.pendiente{ background: var(--naranja-bg); color: var(--naranja); }
+        .badge.vencido{ background: var(--rojo-bg); color: var(--rojo); }
+        .badge .punto{ width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+
+        .acciones-fila{ display: flex; gap: 8px; }
+        .btn-icono{
+            width: 32px; height: 32px;
+            border-radius: 7px;
+            border: 1px solid var(--gris-borde);
+            background: #fff;
+            display: flex; align-items: center; justify-content: center;
+            cursor: pointer;
+            color: #4b5563;
+        }
+        .btn-icono:hover{ background: #f5f6f8; }
+        .btn-icono .material-symbols-outlined{ font-size: 18px; }
+
+        .pie-tabla{
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px 18px;
+            font-size: 13px;
+            color: var(--gris-texto);
+            border-top: 1px solid var(--gris-borde);
+        }
+        .paginacion{ display: flex; gap: 6px; }
+        .paginacion button{
+            border: 1px solid var(--gris-borde);
+            background: #fff;
+            width: 30px; height: 30px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 13px;
+            font-family: inherit;
+        }
+        .paginacion button.activa{
+            background: var(--azul-principal);
+            color: #fff;
+            border-color: var(--azul-principal);
+        }
+
+        /* MODAL */
+        .modal-fondo{
+            position: fixed;
+            inset: 0;
+            background: rgba(15,20,35,.45);
+            display: none;
+            align-items: flex-start;
+            justify-content: center;
+            padding: 40px 20px;
+            overflow: auto;
+        }
+        .modal-fondo.visible{ display: flex; }
+        .modal{
+            background: #fff;
+            border-radius: 14px;
+            width: 680px;
+            max-width: 100%;
+            box-shadow: 0 20px 50px rgba(0,0,0,.2);
+        }
+        .modal-encabezado{
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 24px;
+            border-bottom: 1px solid var(--gris-borde);
+        }
+        .modal-encabezado h2{ font-size: 18px; margin: 0; }
+        .modal-encabezado p{ margin: 2px 0 0; font-size: 13px; color: var(--gris-texto); }
+        .cerrar-modal{
+            border: none; background: none; font-size: 22px; cursor: pointer; color: #9aa1ad;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .modal-cuerpo{ padding: 22px 24px; max-height: 60vh; overflow: auto; }
+
+        .titulo-seccion-form{
+            font-size: 12px;
+            letter-spacing: .05em;
+            color: var(--azul-principal);
+            font-weight: 700;
+            margin: 18px 0 12px;
+            text-transform: uppercase;
+        }
+        .titulo-seccion-form:first-child{ margin-top: 0; }
+
+        .grid-form{ display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+        .campo{ display: flex; flex-direction: column; gap: 6px; }
+        .campo.completo{ grid-column: 1 / -1; }
+        .campo label{ font-size: 13px; font-weight: 600; color: #374151; }
+        .campo input, .campo select{
+            border: 1px solid var(--gris-borde);
+            border-radius: 8px;
+            padding: 9px 12px;
+            font-size: 14px;
+            color: #111827;
+            background: #fff;
+            font-family: inherit;
+        }
+        .campo input:focus, .campo select:focus{
+            outline: 2px solid var(--azul-principal);
+            outline-offset: 1px;
+        }
+        .pista-form{ font-size: 12px; color: #9aa1ad; }
+
+        .modal-pie{
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            padding: 16px 24px;
+            border-top: 1px solid var(--gris-borde);
+        }
+        .btn-secundario{
+            background: #fff;
+            border: 1px solid var(--gris-borde);
+            color: #374151;
+            padding: 10px 18px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: inherit;
+        }
+        .btn-secundario:hover{ background: #f5f6f8; }
+
+        /* FOOTER */
+        footer{
+            background-color: var(--azul-principal);
+            color: white;
+            text-align: center;
+            padding: 14px 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 13px;
+        }
+        footer p{ margin: 0; }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <span class="material-symbols-outlined">school</span>
+            <h1>Sistema de registro institucional</h1>
+        </div>
+        <p>Administrador</p>
+    </header>
+
+    <div class="contenido">
+        <nav>
+            <h4>PRINCIPAL</h4>
+            <ul>
+                <li><a href="principal.html">
+                    <span class="material-symbols-outlined">dashboard</span>
+                    Panel principal
+                </a></li>
+                <li class="activo"><a href="estudiantes.html">
+                    <span class="material-symbols-outlined">groups</span>
+                    Estudiantes
+                </a></li>
+                <li><a href="pagos.html">
+                    <span class="material-symbols-outlined">payments</span>
+                    Pagos y pensiones
+                </a></li>
+                <li><a href="pagos.html#historial">
+                    <span class="material-symbols-outlined">list</span>
+                    Listados por salón
+                </a></li>
+            </ul>
+            <h4>CUENTA</h4>
+            <ul>
+                <li><a href="#">
+                    <span class="material-symbols-outlined">person</span>
+                    Mi perfil
+                </a></li>
+                <li><a href="#">
+                    <span class="material-symbols-outlined">settings</span>
+                    Configuración
+                </a></li>
+                <li><a href="#">
+                    <span class="material-symbols-outlined">logout</span>
+                    Cerrar sesión
+                </a></li>
+            </ul>
+        </nav>
+
+        <main>
+            <h2>Estudiantes</h2>
+            <p class="subtitulo">Consulta, busca y administra los estudiantes registrados en la institución.</p>
+
+            <div class="toolbar">
+                <div class="buscador">
+                    <span class="material-symbols-outlined">search</span>
+                    <input type="text" placeholder="Buscar por nombre o documento...">
+                </div>
+                <div class="filtros">
+                    <select>
+                        <option>Todos los grados</option>
+                        <option>10°A</option>
+                        <option>10°B</option>
+                        <option>11°A</option>
+                        <option>8°B</option>
+                    </select>
+                    <select>
+                        <option>Estado: Todos</option>
+                        <option>Activo</option>
+                        <option>Inactivo</option>
+                    </select>
+                </div>
+                <button class="btn-primario" id="btnNuevoEstudiante">
+                    <span class="material-symbols-outlined">person_add</span>
+                    Nuevo estudiante
+                </button>
+            </div>
+
+            <div class="tarjeta-tabla">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Estudiante</th>
+                            <th>Documento</th>
+                            <th>Grado</th>
+                            <th>Acudiente</th>
+                            <th>Estado pago</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>
+                                <div class="nombre-estudiante">Juan Pérez López</div>
+                                <div class="sub-estudiante">Ingresó: 12/01/2024</div>
+                            </td>
+                            <td>CC 1003456789</td>
+                            <td>10°A</td>
+                            <td>María López</td>
+                            <td><span class="badge ok"><span class="punto"></span>Al día</span></td>
+                            <td>
+                                <div class="acciones-fila">
+                                    <button class="btn-icono" title="Ver perfil"><span class="material-symbols-outlined">visibility</span></button>
+                                    <button class="btn-icono" title="Editar"><span class="material-symbols-outlined">edit</span></button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="nombre-estudiante">Andrés Martínez López</div>
+                                <div class="sub-estudiante">Ingresó: 05/05/2026</div>
+                            </td>
+                            <td>TI 1098765432</td>
+                            <td>8°B</td>
+                            <td>Carlos Martínez</td>
+                            <td><span class="badge pendiente"><span class="punto"></span>Pendiente</span></td>
+                            <td>
+                                <div class="acciones-fila">
+                                    <button class="btn-icono" title="Ver perfil"><span class="material-symbols-outlined">visibility</span></button>
+                                    <button class="btn-icono" title="Editar"><span class="material-symbols-outlined">edit</span></button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="nombre-estudiante">Luisa Fernanda Gómez</div>
+                                <div class="sub-estudiante">Ingresó: 20/02/2023</div>
+                            </td>
+                            <td>CC 1002233445</td>
+                            <td>11°A</td>
+                            <td>Patricia Gómez</td>
+                            <td><span class="badge ok"><span class="punto"></span>Al día</span></td>
+                            <td>
+                                <div class="acciones-fila">
+                                    <button class="btn-icono" title="Ver perfil"><span class="material-symbols-outlined">visibility</span></button>
+                                    <button class="btn-icono" title="Editar"><span class="material-symbols-outlined">edit</span></button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="nombre-estudiante">Camila Torres Restrepo</div>
+                                <div class="sub-estudiante">Ingresó: 03/03/2022</div>
+                            </td>
+                            <td>TI 1109988776</td>
+                            <td>10°A</td>
+                            <td>Jorge Torres</td>
+                            <td><span class="badge vencido"><span class="punto"></span>Vencido</span></td>
+                            <td>
+                                <div class="acciones-fila">
+                                    <button class="btn-icono" title="Ver perfil"><span class="material-symbols-outlined">visibility</span></button>
+                                    <button class="btn-icono" title="Editar"><span class="material-symbols-outlined">edit</span></button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="nombre-estudiante">Mateo Ramírez Ortiz</div>
+                                <div class="sub-estudiante">Ingresó: 18/01/2025</div>
+                            </td>
+                            <td>TI 1145566778</td>
+                            <td>8°B</td>
+                            <td>Sandra Ortiz</td>
+                            <td><span class="badge ok"><span class="punto"></span>Al día</span></td>
+                            <td>
+                                <div class="acciones-fila">
+                                    <button class="btn-icono" title="Ver perfil"><span class="material-symbols-outlined">visibility</span></button>
+                                    <button class="btn-icono" title="Editar"><span class="material-symbols-outlined">edit</span></button>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div class="pie-tabla">
+                    <span>Mostrando 5 de 348 estudiantes</span>
+                    <div class="paginacion">
+                        <button class="activa">1</button>
+                        <button>2</button>
+                        <button>3</button>
+                        <button>...</button>
+                        <button>70</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <footer>
+        <p>Sistema de registro institucional</p>
+        <p>Versión 1.0 · 2026</p>
+    </footer>
+
+    <!-- MODAL: NUEVO ESTUDIANTE -->
+    <div class="modal-fondo" id="modalNuevo">
+        <div class="modal">
+            <div class="modal-encabezado">
+                <div>
+                    <h2>Nuevo estudiante</h2>
+                    <p>Registra los datos básicos, académicos y del acudiente.</p>
+                </div>
+                <button class="cerrar-modal" id="cerrarModalNuevo">
+                    <span class="material-symbols-outlined">close</span>
+                </button>
+            </div>
+            <div class="modal-cuerpo">
+
+                <div class="titulo-seccion-form">Datos del estudiante</div>
+                <div class="grid-form">
+                    <div class="campo">
+                        <label>Nombres</label>
+                        <input type="text" placeholder="Ej: Juan David">
+                    </div>
+                    <div class="campo">
+                        <label>Apellidos</label>
+                        <input type="text" placeholder="Ej: Pérez López">
+                    </div>
+                    <div class="campo">
+                        <label>Tipo de documento</label>
+                        <select>
+                            <option>Tarjeta de identidad</option>
+                            <option>Cédula de ciudadanía</option>
+                            <option>Registro civil</option>
+                        </select>
+                    </div>
+                    <div class="campo">
+                        <label>Número de documento</label>
+                        <input type="text" placeholder="Ej: 1003456789">
+                    </div>
+                    <div class="campo">
+                        <label>Fecha de nacimiento</label>
+                        <input type="date">
+                    </div>
+                    <div class="campo">
+                        <label>Género</label>
+                        <select>
+                            <option>Femenino</option>
+                            <option>Masculino</option>
+                        </select>
+                    </div>
+                    <div class="campo completo">
+                        <label>Dirección de residencia</label>
+                        <input type="text" placeholder="Ej: Calle 45 #20-30, Barranquilla">
+                    </div>
+                </div>
+
+                <div class="titulo-seccion-form">Datos académicos</div>
+                <div class="grid-form">
+                    <div class="campo">
+                        <label>Grado</label>
+                        <select>
+                            <option>6°A</option>
+                            <option>7°A</option>
+                            <option>8°B</option>
+                            <option>10°A</option>
+                            <option>11°A</option>
+                        </select>
+                    </div>
+                    <div class="campo">
+                        <label>Jornada</label>
+                        <select>
+                            <option>Mañana</option>
+                            <option>Tarde</option>
+                        </select>
+                    </div>
+                    <div class="campo completo">
+                        <label>Fecha de ingreso</label>
+                        <input type="date">
+                    </div>
+                </div>
+
+                <div class="titulo-seccion-form">Datos del acudiente</div>
+                <div class="grid-form">
+                    <div class="campo">
+                        <label>Nombre del acudiente</label>
+                        <input type="text" placeholder="Ej: María López">
+                    </div>
+                    <div class="campo">
+                        <label>Parentesco</label>
+                        <select>
+                            <option>Madre</option>
+                            <option>Padre</option>
+                            <option>Tutor legal</option>
+                            <option>Otro</option>
+                        </select>
+                    </div>
+                    <div class="campo">
+                        <label>Teléfono de contacto</label>
+                        <input type="text" placeholder="Ej: 300 123 4567">
+                    </div>
+                    <div class="campo">
+                        <label>Correo electrónico</label>
+                        <input type="email" placeholder="Ej: correo@ejemplo.com">
+                    </div>
+                    <div class="campo">
+                        <label>Profesión</label>
+                        <input type="text" placeholder="Ej: Docente">
+                    </div>
+                    <div class="campo">
+                        <label>Dirección de residencia</label>
+                        <input type="text" placeholder="Ej: Calle 45 #20-30, Barranquilla">
+                    </div>
+                </div>
+                <p class="pista-form">Estos datos podrán editarse luego desde el perfil del estudiante.</p>
+            </div>
+            <div class="modal-pie">
+                <button class="btn-secundario" id="cancelarModalNuevo">Cancelar</button>
+                <button class="btn-primario">Guardar estudiante</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const modalNuevo = document.getElementById('modalNuevo');
+        const btnAbrir = document.getElementById('btnNuevoEstudiante');
+        const btnCerrar = document.getElementById('cerrarModalNuevo');
+        const btnCancelar = document.getElementById('cancelarModalNuevo');
+
+        function abrirModalNuevo(){
+            modalNuevo.classList.add('visible');
+        }
+        function cerrarModalNuevo(){
+            modalNuevo.classList.remove('visible');
+        }
+
+        btnAbrir.addEventListener('click', abrirModalNuevo);
+        btnCerrar.addEventListener('click', cerrarModalNuevo);
+        btnCancelar.addEventListener('click', cerrarModalNuevo);
+
+        // Si llegamos desde el panel principal con #nuevo, abrir el modal automáticamente
+        if (window.location.hash === '#nuevo'){
+            abrirModalNuevo();
+        }
+    </script>
+</body>
+</html>

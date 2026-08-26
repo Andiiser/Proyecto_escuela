@@ -1,0 +1,957 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pagos y pensiones - Sistema de registro institucional</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Merriweather:ital,opsz,wght@0,18..144,300..900;1,18..144,300..900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet">
+
+    <style>
+        :root{
+            --azul-principal: #1e3a8a;
+            --azul-claro: #dbeafe;
+            --gris-fondo: #f3f4f6;
+            --gris-borde: #e5e7eb;
+            --gris-texto: #6b7280;
+            --blanco: #ffffff;
+            --verde: #22c55e;
+            --verde-bg: #e7f7ed;
+            --naranja: #f97316;
+            --naranja-bg: #fff3e8;
+            --rojo: #ef4444;
+            --rojo-bg: #fdecec;
+        }
+        *{ box-sizing: border-box; }
+        body{
+            font-family:"Inter", sans-serif;
+            margin: 0;
+            background-color: var(--gris-fondo);
+            color:#111827;
+        }
+        ul{ list-style: none; padding: 0; margin: 0; }
+        a{ text-decoration: none; color: inherit; }
+
+        header{
+            background-color: var(--azul-principal);
+            color: white;
+            padding: 15px 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        header h1{ margin: 0; font-size: 22px; }
+        header p{ margin: 0; font-size: 14px; opacity: .9; }
+        .logo{ display: flex; align-items: center; gap: 10px; }
+        .logo h1{ margin: 0; }
+
+        .contenido{ display: flex; min-height: calc(100vh - 130px); }
+
+        nav{
+            width: 230px;
+            background-color: white;
+            padding: 20px 12px;
+            border-right: 1px solid var(--gris-borde);
+        }
+        nav h4{
+            color: #9aa1ad;
+            text-transform: uppercase;
+            font-size: 11px;
+            letter-spacing: .06em;
+            margin: 6px 10px 10px;
+        }
+        nav ul{ margin-bottom: 22px; }
+        nav li{ margin-bottom: 2px; }
+        nav a{
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 12px;
+            border-radius: 8px;
+            font-size: 14px;
+            color: #374151;
+        }
+        nav a:hover{ background-color: #f5f6f8; }
+        nav a .material-symbols-outlined{ font-size: 20px; }
+        nav li.activo a{
+            background-color: var(--azul-claro);
+            color: var(--azul-principal);
+            font-weight: 600;
+        }
+
+        main{ flex: 1; padding: 28px 32px; }
+        main h2{ margin: 0 0 4px; font-size: 24px; }
+        .subtitulo{ margin: 0; color: var(--gris-texto); }
+
+        .barra-superior{
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 18px;
+            gap: 16px;
+        }
+
+        .btn-primario{
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--azul-principal);
+            color: #fff;
+            border: none;
+            padding: 11px 18px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            white-space: nowrap;
+            font-family: inherit;
+        }
+        .btn-primario:hover{ opacity: .9; }
+        .btn-primario .material-symbols-outlined{ font-size: 18px; }
+
+        .btn-secundario{
+            background: #fff;
+            border: 1px solid var(--gris-borde);
+            color: #374151;
+            padding: 10px 18px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: inherit;
+        }
+        .btn-secundario:hover{ background: #f5f6f8; }
+
+        /* TABS */
+        .tabs{
+            display: flex;
+            gap: 4px;
+            border-bottom: 1px solid var(--gris-borde);
+            margin-bottom: 22px;
+        }
+        .tab{
+            padding: 10px 16px;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--gris-texto);
+            cursor: pointer;
+            border-bottom: 2px solid transparent;
+            margin-bottom: -1px;
+        }
+        .tab.activa{
+            color: var(--azul-principal);
+            border-bottom-color: var(--azul-principal);
+        }
+
+        .tarjeta{
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,.06);
+        }
+        .tarjeta-buscador{ padding: 22px 24px; margin-bottom: 24px; }
+        .tarjeta-buscador h3{ margin: 0 0 4px; font-size: 16px; }
+        .tarjeta-buscador .desc{ font-size: 13px; color: var(--gris-texto); margin: 0 0 18px; }
+
+        .selector-metodo{
+            display: inline-flex;
+            background: #f0f1f4;
+            border-radius: 8px;
+            padding: 3px;
+            margin-bottom: 18px;
+        }
+        .btn-metodo{
+            border: none;
+            background: transparent;
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 600;
+            color: #6b7280;
+            cursor: pointer;
+            font-family: inherit;
+        }
+        .btn-metodo.activo{
+            background: #fff;
+            color: var(--azul-principal);
+            box-shadow: 0 1px 2px rgba(0,0,0,.08);
+        }
+
+        .fila-busqueda{
+            display: flex;
+            gap: 12px;
+            align-items: flex-end;
+            flex-wrap: wrap;
+        }
+        .campo-inline{ display: flex; flex-direction: column; gap: 6px; flex: 1; min-width: 180px; }
+        .campo-inline label{ font-size: 12px; font-weight: 600; color: #374151; }
+        .campo-inline select{
+            border: 1px solid var(--gris-borde);
+            border-radius: 8px;
+            padding: 10px 12px;
+            font-size: 14px;
+            font-family: inherit;
+        }
+        .caja-buscar{
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border: 1px solid var(--gris-borde);
+            border-radius: 8px;
+            padding: 10px 12px;
+        }
+        .caja-buscar input{ border: none; outline: none; font-size: 14px; width: 100%; font-family: inherit; }
+        .caja-buscar .material-symbols-outlined{ color: #9aa1ad; font-size: 20px; }
+
+        /* RESULTADO: estudiante + ultimo pago */
+        .panel-resultado{
+            margin-top: 20px;
+            border-top: 1px solid var(--gris-borde);
+            padding-top: 20px;
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        .resumen-estudiante{
+            flex: 1;
+            min-width: 240px;
+            display: flex;
+            gap: 14px;
+            align-items: flex-start;
+        }
+        .avatar{
+            width: 46px; height: 46px;
+            border-radius: 50%;
+            background: var(--azul-claro);
+            color: var(--azul-principal);
+            display: flex; align-items: center; justify-content: center;
+            font-weight: 700;
+            font-size: 15px;
+            flex-shrink: 0;
+        }
+        .resumen-estudiante .nombre{ font-weight: 700; font-size: 15px; }
+        .resumen-estudiante .meta{ font-size: 13px; color: var(--gris-texto); margin-top: 2px; }
+
+        .caja-ultimo-pago{
+            flex: 1.4;
+            min-width: 280px;
+            background: var(--verde-bg);
+            border: 1px solid #c8ead4;
+            border-radius: 10px;
+            padding: 16px 18px;
+        }
+        .caja-ultimo-pago.pendiente{ background: var(--naranja-bg); border-color: #f3dcb8; }
+        .caja-ultimo-pago.vencido{ background: var(--rojo-bg); border-color: #f3c8c8; }
+        .etiqueta-ultimo-pago{
+            font-size: 11px;
+            letter-spacing: .04em;
+            font-weight: 700;
+            color: var(--verde);
+            margin-bottom: 8px;
+            text-transform: uppercase;
+        }
+        .caja-ultimo-pago.pendiente .etiqueta-ultimo-pago{ color: var(--naranja); }
+        .caja-ultimo-pago.vencido .etiqueta-ultimo-pago{ color: var(--rojo); }
+        .monto-ultimo-pago{ font-size: 22px; font-weight: 700; }
+        .detalle-ultimo-pago{ font-size: 13px; color: #4b5563; margin-top: 4px; }
+        .detalle-ultimo-pago b{ color: #111827; }
+
+        /* TABLA */
+        table{ width: 100%; border-collapse: collapse; }
+        thead th{
+            text-align: left;
+            font-size: 12px;
+            letter-spacing: .04em;
+            color: var(--gris-texto);
+            text-transform: uppercase;
+            font-weight: 700;
+            padding: 14px 18px;
+            border-bottom: 1px solid var(--gris-borde);
+            background: #fafbfc;
+        }
+        tbody td{
+            padding: 14px 18px;
+            font-size: 14px;
+            border-bottom: 1px solid #f0f1f3;
+            vertical-align: middle;
+        }
+        tbody tr:last-child td{ border-bottom: none; }
+        tbody tr:hover{ background: #fafbfd; }
+        .nombre-estudiante{ font-weight: 600; }
+        .sub-estudiante{ font-size: 12px; color: var(--gris-texto); margin-top: 2px; }
+
+        .badge{
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            padding: 4px 10px;
+            border-radius: 20px;
+        }
+        .badge.ok{ background: var(--verde-bg); color: var(--verde); }
+        .badge.pendiente{ background: var(--naranja-bg); color: var(--naranja); }
+        .badge.vencido{ background: var(--rojo-bg); color: var(--rojo); }
+        .badge .punto{ width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+
+        .btn-enlace{
+            border: none;
+            background: none;
+            color: var(--azul-principal);
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        .encabezado-seccion{
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+        }
+        .encabezado-seccion h2{ font-size: 17px; margin: 0; }
+
+        /* TAB PANELS */
+        .panel-tab{ display: none; }
+        .panel-tab.activo{ display: block; }
+
+        .layout-pago{
+            display: flex;
+            gap: 24px;
+            align-items: flex-start;
+            flex-wrap: wrap;
+        }
+        .columna-buscar{ flex: 1; min-width: 300px; }
+        .columna-form{ flex: 1.3; min-width: 340px; }
+
+        .lista-candidatos{ margin-top: 14px; display: flex; flex-direction: column; gap: 8px; }
+        .candidato{
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border: 1px solid var(--gris-borde);
+            border-radius: 8px;
+            padding: 10px 12px;
+            cursor: pointer;
+        }
+        .candidato:hover{ border-color: var(--azul-principal); background: #fafbff; }
+        .candidato.seleccionado{ border-color: var(--azul-principal); background: var(--azul-claro); }
+        .candidato .nombre{ font-weight: 600; font-size: 14px; }
+        .candidato .meta{ font-size: 12px; color: var(--gris-texto); }
+        .candidato .avatar{ width: 36px; height: 36px; font-size: 13px; }
+
+        .etiqueta-estado{
+            margin-left: auto;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 3px 8px;
+            border-radius: 12px;
+        }
+        .etiqueta-estado.pendiente{ background: var(--naranja-bg); color: var(--naranja); }
+        .etiqueta-estado.vencido{ background: var(--rojo-bg); color: var(--rojo); }
+        .etiqueta-estado.ok{ background: var(--verde-bg); color: var(--verde); }
+
+        .tarjeta-form-pago{ padding: 22px 24px; }
+        .tarjeta-form-pago h3{ margin: 0 0 4px; font-size: 16px; }
+        .tarjeta-form-pago .desc{ font-size: 13px; color: var(--gris-texto); margin: 0 0 18px; }
+
+        .tarjeta-estudiante-elegido{
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: var(--gris-fondo);
+            border-radius: 8px;
+            padding: 12px 14px;
+            margin-bottom: 18px;
+        }
+        .tarjeta-estudiante-elegido .nombre{ font-weight: 700; font-size: 14px; }
+        .tarjeta-estudiante-elegido .meta{ font-size: 12px; color: var(--gris-texto); }
+
+        .grid-form{ display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+        .campo{ display: flex; flex-direction: column; gap: 6px; }
+        .campo.completo{ grid-column: 1 / -1; }
+        .campo label{ font-size: 13px; font-weight: 600; color: #374151; }
+        .campo input, .campo select{
+            border: 1px solid var(--gris-borde);
+            border-radius: 8px;
+            padding: 9px 12px;
+            font-size: 14px;
+            background: #fff;
+            font-family: inherit;
+        }
+        .campo input:focus, .campo select:focus{
+            outline: 2px solid var(--azul-principal);
+            outline-offset: 1px;
+        }
+
+        .acciones-form{
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 20px;
+            padding-top: 18px;
+            border-top: 1px solid var(--gris-borde);
+        }
+
+        .estado-vacio{
+            border: 1px dashed var(--gris-borde);
+            border-radius: 10px;
+            padding: 40px 20px;
+            text-align: center;
+            color: var(--gris-texto);
+            font-size: 14px;
+        }
+
+        /* MODAL (registrar pago rápido desde la tabla por salón) */
+        .modal-fondo{
+            position: fixed;
+            inset: 0;
+            background: rgba(15,20,35,.45);
+            display: none;
+            align-items: flex-start;
+            justify-content: center;
+            padding: 40px 20px;
+            overflow: auto;
+        }
+        .modal-fondo.visible{ display: flex; }
+        .modal{
+            background: #fff;
+            border-radius: 14px;
+            width: 560px;
+            max-width: 100%;
+            box-shadow: 0 20px 50px rgba(0,0,0,.2);
+        }
+        .modal-encabezado{
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 24px;
+            border-bottom: 1px solid var(--gris-borde);
+        }
+        .modal-encabezado h2{ font-size: 18px; margin: 0; }
+        .modal-encabezado p{ margin: 2px 0 0; font-size: 13px; color: var(--gris-texto); }
+        .cerrar-modal{
+            border: none; background: none; font-size: 22px; cursor: pointer; color: #9aa1ad;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .modal-cuerpo{ padding: 22px 24px; }
+        .cambiar-enlace{ margin-left: auto; font-size: 12px; color: var(--azul-principal); font-weight: 600; cursor: pointer; }
+        .modal-pie{
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            padding: 16px 24px;
+            border-top: 1px solid var(--gris-borde);
+        }
+
+        footer{
+            background-color: var(--azul-principal);
+            color: white;
+            text-align: center;
+            padding: 14px 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 13px;
+        }
+        footer p{ margin: 0; }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <span class="material-symbols-outlined">school</span>
+            <h1>Sistema de registro institucional</h1>
+        </div>
+        <p>Administrador</p>
+    </header>
+
+    <div class="contenido">
+        <nav>
+            <h4>PRINCIPAL</h4>
+            <ul>
+                <li><a href="principal.html">
+                    <span class="material-symbols-outlined">dashboard</span>
+                    Panel principal
+                </a></li>
+                <li><a href="estudiantes.html">
+                    <span class="material-symbols-outlined">groups</span>
+                    Estudiantes
+                </a></li>
+                <li class="activo"><a href="pagos.html">
+                    <span class="material-symbols-outlined">payments</span>
+                    Pagos y pensiones
+                </a></li>
+                <li><a href="pagos.html#historial">
+                    <span class="material-symbols-outlined">list</span>
+                    Listados por salón
+                </a></li>
+            </ul>
+            <h4>CUENTA</h4>
+            <ul>
+                <li><a href="#">
+                    <span class="material-symbols-outlined">person</span>
+                    Mi perfil
+                </a></li>
+                <li><a href="#">
+                    <span class="material-symbols-outlined">settings</span>
+                    Configuración
+                </a></li>
+                <li><a href="#">
+                    <span class="material-symbols-outlined">logout</span>
+                    Cerrar sesión
+                </a></li>
+            </ul>
+        </nav>
+
+        <main>
+            <div class="barra-superior">
+                <div>
+                    <h2>Pagos y pensiones</h2>
+                    <p class="subtitulo">Consulta el último pago registrado por estudiante o explora por salón, y registra nuevos pagos.</p>
+                </div>
+                <button class="btn-primario" onclick="irATab('registrarPago')">
+                    <span class="material-symbols-outlined">add</span>
+                    Registrar nuevo pago
+                </button>
+            </div>
+
+            <div class="tabs">
+                <div class="tab activa" data-tab="consultar" onclick="irATab('consultar')">Consultar último pago</div>
+                <div class="tab" data-tab="registrarPago" onclick="irATab('registrarPago')">Registrar nuevo pago</div>
+                <div class="tab" data-tab="historial" onclick="irATab('historial')">Historial de pagos</div>
+                <div class="tab" data-tab="conceptos" onclick="irATab('conceptos')">Conceptos y tarifas</div>
+            </div>
+
+            <!-- PANEL: CONSULTAR ULTIMO PAGO -->
+            <div class="panel-tab activo" id="panel-consultar">
+
+                <div class="tarjeta tarjeta-buscador">
+                    <h3>Buscar último pago registrado</h3>
+                    <p class="desc">Ubica al estudiante por nombre/documento, o navega por salón para ver a todo el grupo.</p>
+
+                    <div class="selector-metodo">
+                        <button class="btn-metodo activo" onclick="cambiarMetodo(this,'porEstudiante')">Por estudiante</button>
+                        <button class="btn-metodo" onclick="cambiarMetodo(this,'porSalon')">Por salón</button>
+                    </div>
+
+                    <div id="porEstudiante">
+                        <div class="fila-busqueda">
+                            <div class="campo-inline" style="flex:2;">
+                                <label>Nombre o número de documento</label>
+                                <div class="caja-buscar">
+                                    <span class="material-symbols-outlined">search</span>
+                                    <input type="text" placeholder="Ej: Juan Pérez o 1003456789" value="Juan Pérez López">
+                                </div>
+                            </div>
+                            <button class="btn-primario">Buscar</button>
+                        </div>
+
+                        <div class="panel-resultado">
+                            <div class="resumen-estudiante">
+                                <div class="avatar">JP</div>
+                                <div>
+                                    <div class="nombre">Juan Pérez López</div>
+                                    <div class="meta">10°A · CC 1003456789</div>
+                                    <div class="meta">Acudiente: María López</div>
+                                </div>
+                            </div>
+                            <div class="caja-ultimo-pago">
+                                <div class="etiqueta-ultimo-pago">Último pago registrado</div>
+                                <div class="monto-ultimo-pago">$ 350.000</div>
+                                <div class="detalle-ultimo-pago"><b>Concepto:</b> Matrícula 2026</div>
+                                <div class="detalle-ultimo-pago"><b>Fecha de pago:</b> 09/06/2026</div>
+                                <div class="detalle-ultimo-pago"><b>Método:</b> Transferencia bancaria</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="porSalon" style="display:none;">
+                        <div class="fila-busqueda">
+                            <div class="campo-inline">
+                                <label>Grado</label>
+                                <select>
+                                    <option>6°A</option>
+                                    <option>7°A</option>
+                                    <option selected>8°B</option>
+                                    <option>10°A</option>
+                                    <option>11°A</option>
+                                </select>
+                            </div>
+                            <button class="btn-secundario">Ver salón</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="encabezado-seccion">
+                    <h2>Salón 8°B · Último pago por estudiante</h2>
+                    <button class="btn-enlace">Exportar listado</button>
+                </div>
+
+                <div class="tarjeta">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Estudiante</th>
+                                <th>Último concepto pagado</th>
+                                <th>Fecha</th>
+                                <th>Valor</th>
+                                <th>Estado actual</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <div class="nombre-estudiante">Andrés Martínez López</div>
+                                    <div class="sub-estudiante">TI 1098765432</div>
+                                </td>
+                                <td>Pensión marzo</td>
+                                <td>02/04/2026</td>
+                                <td>$ 280.000</td>
+                                <td><span class="badge pendiente"><span class="punto"></span>Pendiente abril</span></td>
+                                <td><button class="btn-enlace" onclick="abrirModalPago()">Registrar pago</button></td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="nombre-estudiante">Mateo Ramírez Ortiz</div>
+                                    <div class="sub-estudiante">TI 1145566778</div>
+                                </td>
+                                <td>Pensión abril</td>
+                                <td>05/05/2026</td>
+                                <td>$ 280.000</td>
+                                <td><span class="badge ok"><span class="punto"></span>Al día</span></td>
+                                <td><button class="btn-enlace" onclick="abrirModalPago()">Registrar pago</button></td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="nombre-estudiante">Valentina Cruz Herrera</div>
+                                    <div class="sub-estudiante">TI 1156677889</div>
+                                </td>
+                                <td>Matrícula 2026</td>
+                                <td>15/01/2026</td>
+                                <td>$ 350.000</td>
+                                <td><span class="badge vencido"><span class="punto"></span>Vencido</span></td>
+                                <td><button class="btn-enlace" onclick="abrirModalPago()">Registrar pago</button></td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="nombre-estudiante">Sebastián Rojas Díaz</div>
+                                    <div class="sub-estudiante">TI 1167788990</div>
+                                </td>
+                                <td>Pensión abril</td>
+                                <td>28/04/2026</td>
+                                <td>$ 280.000</td>
+                                <td><span class="badge ok"><span class="punto"></span>Al día</span></td>
+                                <td><button class="btn-enlace" onclick="abrirModalPago()">Registrar pago</button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div><!-- /panel-consultar -->
+
+            <!-- PANEL: REGISTRAR NUEVO PAGO -->
+            <div class="panel-tab" id="panel-registrarPago">
+                <div class="layout-pago">
+
+                    <div class="columna-buscar">
+                        <div class="tarjeta tarjeta-buscador">
+                            <h3>1. Selecciona el estudiante</h3>
+                            <p class="desc">Busca por nombre o documento, o filtra por salón para encontrarlo más rápido.</p>
+
+                            <div class="selector-metodo">
+                                <button class="btn-metodo activo" onclick="cambiarMetodo2(this,'rpPorEstudiante')">Por estudiante</button>
+                                <button class="btn-metodo" onclick="cambiarMetodo2(this,'rpPorSalon')">Por salón</button>
+                            </div>
+
+                            <div id="rpPorEstudiante">
+                                <div class="campo-inline">
+                                    <label>Nombre o número de documento</label>
+                                    <div class="caja-buscar">
+                                        <span class="material-symbols-outlined">search</span>
+                                        <input type="text" placeholder="Ej: Andrés Martínez o 1098765432" value="Andrés">
+                                    </div>
+                                </div>
+
+                                <div class="lista-candidatos">
+                                    <div class="candidato seleccionado" onclick="seleccionarEstudiante(this,'Andrés Martínez López','8°B · TI 1098765432','AM')">
+                                        <div class="avatar">AM</div>
+                                        <div>
+                                            <div class="nombre">Andrés Martínez López</div>
+                                            <div class="meta">8°B · TI 1098765432</div>
+                                        </div>
+                                        <span class="etiqueta-estado pendiente">Pendiente</span>
+                                    </div>
+                                    <div class="candidato" onclick="seleccionarEstudiante(this,'Andrea Martínez Salas','7°A · TI 1187766554','AM')">
+                                        <div class="avatar">AM</div>
+                                        <div>
+                                            <div class="nombre">Andrea Martínez Salas</div>
+                                            <div class="meta">7°A · TI 1187766554</div>
+                                        </div>
+                                        <span class="etiqueta-estado ok">Al día</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div id="rpPorSalon" style="display:none;">
+                                <div class="campo-inline" style="margin-bottom:14px;">
+                                    <label>Grado</label>
+                                    <select>
+                                        <option>6°A</option>
+                                        <option>7°A</option>
+                                        <option selected>8°B</option>
+                                        <option>10°A</option>
+                                        <option>11°A</option>
+                                    </select>
+                                </div>
+                                <div class="lista-candidatos">
+                                    <div class="candidato seleccionado" onclick="seleccionarEstudiante(this,'Andrés Martínez López','8°B · TI 1098765432','AM')">
+                                        <div class="avatar">AM</div>
+                                        <div>
+                                            <div class="nombre">Andrés Martínez López</div>
+                                            <div class="meta">8°B · TI 1098765432</div>
+                                        </div>
+                                        <span class="etiqueta-estado pendiente">Pendiente</span>
+                                    </div>
+                                    <div class="candidato" onclick="seleccionarEstudiante(this,'Mateo Ramírez Ortiz','8°B · TI 1145566778','MR')">
+                                        <div class="avatar">MR</div>
+                                        <div>
+                                            <div class="nombre">Mateo Ramírez Ortiz</div>
+                                            <div class="meta">8°B · TI 1145566778</div>
+                                        </div>
+                                        <span class="etiqueta-estado ok">Al día</span>
+                                    </div>
+                                    <div class="candidato" onclick="seleccionarEstudiante(this,'Valentina Cruz Herrera','8°B · TI 1156677889','VC')">
+                                        <div class="avatar">VC</div>
+                                        <div>
+                                            <div class="nombre">Valentina Cruz Herrera</div>
+                                            <div class="meta">8°B · TI 1156677889</div>
+                                        </div>
+                                        <span class="etiqueta-estado vencido">Vencido</span>
+                                    </div>
+                                    <div class="candidato" onclick="seleccionarEstudiante(this,'Sebastián Rojas Díaz','8°B · TI 1167788990','SR')">
+                                        <div class="avatar">SR</div>
+                                        <div>
+                                            <div class="nombre">Sebastián Rojas Díaz</div>
+                                            <div class="meta">8°B · TI 1167788990</div>
+                                        </div>
+                                        <span class="etiqueta-estado ok">Al día</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="columna-form">
+                        <div class="tarjeta tarjeta-form-pago">
+                            <h3>2. Datos del pago</h3>
+                            <p class="desc">Completa la información del pago a registrar para el estudiante seleccionado.</p>
+
+                            <div class="tarjeta-estudiante-elegido" id="rpTarjetaElegida">
+                                <div class="avatar" id="rpAvatarElegido">AM</div>
+                                <div>
+                                    <div class="nombre" id="rpNombreElegido">Andrés Martínez López</div>
+                                    <div class="meta" id="rpMetaElegido">8°B · TI 1098765432</div>
+                                </div>
+                            </div>
+
+                            <div class="grid-form">
+                                <div class="campo completo">
+                                    <label>Concepto</label>
+                                    <select>
+                                        <option>Pensión abril</option>
+                                        <option>Pensión mayo</option>
+                                        <option>Pensión junio</option>
+                                        <option>Matrícula 2026</option>
+                                        <option>Certificado / constancia</option>
+                                        <option>Otro</option>
+                                    </select>
+                                </div>
+                                <div class="campo">
+                                    <label>Valor a pagar</label>
+                                    <input type="text" placeholder="Ej: 280.000" value="280.000">
+                                </div>
+                                <div class="campo">
+                                    <label>Fecha de pago</label>
+                                    <input type="date">
+                                </div>
+                                <div class="campo">
+                                    <label>Método de pago</label>
+                                    <select>
+                                        <option>Transferencia bancaria</option>
+                                        <option>Efectivo</option>
+                                        <option>Tarjeta débito/crédito</option>
+                                        <option>PSE</option>
+                                    </select>
+                                </div>
+                                <div class="campo">
+                                    <label>N° de comprobante</label>
+                                    <input type="text" placeholder="Ej: TRX-00219">
+                                </div>
+                                <div class="campo">
+                                    <label>Periodo cubierto</label>
+                                    <select>
+                                        <option>Abril 2026</option>
+                                        <option>Mayo 2026</option>
+                                        <option>Junio 2026</option>
+                                        <option>No aplica</option>
+                                    </select>
+                                </div>
+                                <div class="campo">
+                                    <label>Registrado por</label>
+                                    <input type="text" placeholder="Ej: Secretaría académica" value="Administrador">
+                                </div>
+                                <div class="campo completo">
+                                    <label>Observaciones (opcional)</label>
+                                    <input type="text" placeholder="Notas adicionales sobre el pago">
+                                </div>
+                            </div>
+
+                            <div class="acciones-form">
+                                <button class="btn-secundario" onclick="irATab('consultar')">Cancelar</button>
+                                <button class="btn-primario">Guardar pago</button>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div><!-- /panel-registrarPago -->
+
+            <!-- PANEL: HISTORIAL DE PAGOS -->
+            <div class="panel-tab" id="panel-historial">
+                <div class="estado-vacio">
+                    Aquí se mostrará el historial completo de pagos con filtros por fecha, salón y concepto.
+                </div>
+            </div>
+
+            <!-- PANEL: CONCEPTOS Y TARIFAS -->
+            <div class="panel-tab" id="panel-conceptos">
+                <div class="estado-vacio">
+                    Aquí se administrarán los conceptos de pago (matrícula, pensión, certificados) y sus valores por grado.
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <footer>
+        <p>Sistema de registro institucional</p>
+        <p>Versión 1.0 · 2026</p>
+    </footer>
+
+    <!-- MODAL: REGISTRAR PAGO (acceso rápido desde la tabla por salón) -->
+    <div class="modal-fondo" id="modalPago">
+        <div class="modal">
+            <div class="modal-encabezado">
+                <div>
+                    <h2>Registrar pago</h2>
+                    <p>Asocia el pago al estudiante seleccionado.</p>
+                </div>
+                <button class="cerrar-modal" onclick="cerrarModalPago()">
+                    <span class="material-symbols-outlined">close</span>
+                </button>
+            </div>
+            <div class="modal-cuerpo">
+
+                <div class="tarjeta-estudiante-elegido">
+                    <div class="avatar" style="width:36px;height:36px;font-size:13px;">AM</div>
+                    <div>
+                        <div class="nombre">Andrés Martínez López</div>
+                        <div class="meta">8°B · TI 1098765432</div>
+                    </div>
+                    <span class="cambiar-enlace">Cambiar estudiante</span>
+                </div>
+
+                <div class="grid-form">
+                    <div class="campo completo">
+                        <label>Concepto</label>
+                        <select>
+                            <option>Pensión abril</option>
+                            <option>Pensión mayo</option>
+                            <option>Matrícula 2026</option>
+                            <option>Otro</option>
+                        </select>
+                    </div>
+                    <div class="campo">
+                        <label>Valor a pagar</label>
+                        <input type="text" placeholder="Ej: 280.000" value="280.000">
+                    </div>
+                    <div class="campo">
+                        <label>Fecha de pago</label>
+                        <input type="date">
+                    </div>
+                    <div class="campo">
+                        <label>Método de pago</label>
+                        <select>
+                            <option>Transferencia bancaria</option>
+                            <option>Efectivo</option>
+                            <option>Tarjeta débito/crédito</option>
+                            <option>PSE</option>
+                        </select>
+                    </div>
+                    <div class="campo">
+                        <label>N° de comprobante</label>
+                        <input type="text" placeholder="Ej: TRX-00219">
+                    </div>
+                    <div class="campo completo">
+                        <label>Observaciones (opcional)</label>
+                        <input type="text" placeholder="Notas adicionales sobre el pago">
+                    </div>
+                </div>
+            </div>
+            <div class="modal-pie">
+                <button class="btn-secundario" onclick="cerrarModalPago()">Cancelar</button>
+                <button class="btn-primario">Guardar pago</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function cambiarMetodo(btn, destino){
+            btn.parentElement.querySelectorAll('.btn-metodo').forEach(b => b.classList.remove('activo'));
+            btn.classList.add('activo');
+            document.getElementById('porEstudiante').style.display = destino === 'porEstudiante' ? 'block' : 'none';
+            document.getElementById('porSalon').style.display = destino === 'porSalon' ? 'block' : 'none';
+        }
+
+        function cambiarMetodo2(btn, destino){
+            btn.parentElement.querySelectorAll('.btn-metodo').forEach(b => b.classList.remove('activo'));
+            btn.classList.add('activo');
+            document.getElementById('rpPorEstudiante').style.display = destino === 'rpPorEstudiante' ? 'block' : 'none';
+            document.getElementById('rpPorSalon').style.display = destino === 'rpPorSalon' ? 'block' : 'none';
+        }
+
+        function irATab(nombreTab){
+            document.querySelectorAll('.tab').forEach(t => t.classList.toggle('activa', t.dataset.tab === nombreTab));
+            document.querySelectorAll('.panel-tab').forEach(p => p.classList.remove('activo'));
+            document.getElementById('panel-' + nombreTab).classList.add('activo');
+            history.replaceState(null, '', '#' + nombreTab);
+        }
+
+        function seleccionarEstudiante(item, nombre, meta, iniciales){
+            item.parentElement.querySelectorAll('.candidato').forEach(c => c.classList.remove('seleccionado'));
+            item.classList.add('seleccionado');
+            document.getElementById('rpNombreElegido').textContent = nombre;
+            document.getElementById('rpMetaElegido').textContent = meta;
+            document.getElementById('rpAvatarElegido').textContent = iniciales;
+        }
+
+        function abrirModalPago(){
+            document.getElementById('modalPago').classList.add('visible');
+        }
+        function cerrarModalPago(){
+            document.getElementById('modalPago').classList.remove('visible');
+        }
+
+        // Si llegamos desde otra página con un ancla (#registrarPago, #historial, #consultar, #conceptos),
+        // abrir directamente esa pestaña.
+        const tabsValidas = ['consultar', 'registrarPago', 'historial', 'conceptos'];
+        const anclaInicial = window.location.hash.replace('#', '');
+        if (tabsValidas.includes(anclaInicial)){
+            irATab(anclaInicial);
+        }
+    </script>
+</body>
+</html>
