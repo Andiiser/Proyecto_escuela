@@ -1,7 +1,25 @@
 <?php
 
+use App\Http\Controllers\Auth\LoginController;
+use App\Http\Controllers\PanelController;
+use App\Http\Controllers\UsuarioController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return view('welcome');
+// Rutas para visitantes (sin sesión iniciada)
+Route::middleware('guest')->group(function () {
+    Route::get('/login', [LoginController::class, 'mostrarFormulario'])->name('login');
+    // Máximo 5 intentos por minuto para frenar ataques de fuerza bruta.
+    Route::post('/login', [LoginController::class, 'iniciarSesion'])->middleware('throttle:5,1');
+});
+
+// Rutas protegidas: requieren sesión iniciada
+Route::middleware('auth')->group(function () {
+    Route::redirect('/', '/panel');
+    Route::get('/panel', PanelController::class)->name('panel');
+    Route::post('/logout', [LoginController::class, 'cerrarSesion'])->name('logout');
+
+    // Solo administradores
+    Route::middleware('rol:admin')->group(function () {
+        Route::get('/usuarios', [UsuarioController::class, 'index'])->name('usuarios.index');
+    });
 });
