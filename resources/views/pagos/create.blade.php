@@ -4,12 +4,18 @@
 
 @section('contenido')
     <div class="encabezado">
-        <h2>Registrar pago</h2>
-        <a href="{{ route('matriculas.show', $matricula) }}" class="btn btn-secundario">Volver</a>
+        <div class="persona">
+            <div class="avatar">{{ mb_substr($matricula->estudiante->nombres, 0, 1) }}{{ mb_substr($matricula->estudiante->apellidos, 0, 1) }}</div>
+            <div>
+                <h2>Registrar pago</h2>
+                <p class="subtitulo">{{ $matricula->estudiante->nombre_completo }} · {{ $matricula->curso->nombre }} · {{ $matricula->anio_lectivo }}</p>
+            </div>
+        </div>
+        <a href="{{ route('matriculas.show', $matricula) }}" class="btn btn-secundario"><span class="material-symbols-outlined">arrow_back</span> Volver</a>
     </div>
 
     <div class="panel">
-        <h3>{{ $matricula->estudiante->nombre_completo }} · {{ $matricula->curso->nombre }} · {{ $matricula->anio_lectivo }}</h3>
+        <h3>Estado de cuenta</h3>
         @include('pagos._estado_cuenta')
     </div>
 
@@ -21,6 +27,7 @@
         @csrf
         <input type="hidden" name="matricula_id" value="{{ $matricula->id }}">
         <div class="panel">
+            <h3>Datos del pago</h3>
             <div class="rejilla">
                 <div class="campo">
                     <label for="concepto">Concepto</label>
@@ -72,7 +79,10 @@
                 </div>
             </div>
         </div>
-        <button type="submit" class="btn btn-primario" style="width:auto">Registrar pago</button>
+        <div class="pie-formulario">
+            <a href="{{ route('matriculas.show', $matricula) }}" class="btn btn-secundario">Cancelar</a>
+            <button type="submit" class="btn btn-primario"><span class="material-symbols-outlined">payments</span> Registrar pago</button>
+        </div>
     </form>
 
     <script>

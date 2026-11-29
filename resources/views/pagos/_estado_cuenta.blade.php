@@ -1,24 +1,39 @@
 {{-- Resumen del estado de cuenta de una matrícula. Recibe $cuenta = $matricula->estadoDeCuenta() --}}
-<div class="tarjetas" style="margin-bottom:16px">
-    <div class="tarjeta"><span>Total a pagar en el año</span><strong>${{ number_format($cuenta['total_a_pagar'], 0, ',', '.') }}</strong></div>
-    <div class="tarjeta"><span>Pagado</span><strong style="color:#166534">${{ number_format($cuenta['total_pagado'], 0, ',', '.') }}</strong></div>
-    <div class="tarjeta"><span>Saldo pendiente</span><strong style="color:{{ $cuenta['saldo'] > 0 ? '#991b1b' : '#166534' }}">${{ number_format($cuenta['saldo'], 0, ',', '.') }}</strong></div>
+<div class="estadisticas">
+    <div class="tarjeta">
+        <span class="material-symbols-outlined">receipt_long</span>
+        <h3>${{ number_format($cuenta['total_a_pagar'], 0, ',', '.') }}</h3>
+        <p>Total a pagar en el año</p>
+    </div>
+    <div class="tarjeta tarjeta-verde">
+        <span class="material-symbols-outlined">payments</span>
+        <h3>${{ number_format($cuenta['total_pagado'], 0, ',', '.') }}</h3>
+        <p>Pagado</p>
+    </div>
+    <div class="tarjeta {{ $cuenta['saldo'] > 0 ? 'tarjeta-roja' : 'tarjeta-verde' }}">
+        <span class="material-symbols-outlined">{{ $cuenta['saldo'] > 0 ? 'schedule' : 'task_alt' }}</span>
+        <h3>${{ number_format($cuenta['saldo'], 0, ',', '.') }}</h3>
+        <p>Saldo pendiente</p>
+        <small>{{ $cuenta['saldo'] > 0 ? 'Faltan '.count($cuenta['meses_pendientes']).' pensiones' : 'Está al día' }}</small>
+    </div>
 </div>
-<p style="font-size:14px">
-    <strong>Matrícula:</strong>
-    <span class="etiqueta {{ $cuenta['matricula_pagada'] ? 'etiqueta-activa' : 'etiqueta-cancelada' }}">{{ $cuenta['matricula_pagada'] ? 'Pagada' : 'Pendiente' }}</span>
+
+<p class="fila-cuenta"><strong>Matrícula:</strong>
+    <span class="etiqueta {{ $cuenta['matricula_pagada'] ? 'etiqueta-ok' : 'etiqueta-pendiente' }}">{{ $cuenta['matricula_pagada'] ? 'Pagada' : 'Pendiente' }}</span>
 </p>
-<p style="font-size:14px"><strong>Pensiones pagadas:</strong>
+<p class="fila-cuenta"><strong>Pensiones pagadas:</strong></p>
+<div class="lista-meses">
     @forelse ($cuenta['meses_pagados'] as $mes)
-        <span class="etiqueta etiqueta-activa">{{ $mes }}</span>
+        <span class="etiqueta etiqueta-ok">{{ $mes }}</span>
     @empty
-        ninguna
+        <span class="sub-estudiante">Ninguna todavía</span>
     @endforelse
-</p>
-<p style="font-size:14px"><strong>Pensiones pendientes:</strong>
+</div>
+<p class="fila-cuenta"><strong>Pensiones pendientes:</strong></p>
+<div class="lista-meses">
     @forelse ($cuenta['meses_pendientes'] as $mes)
-        <span class="etiqueta etiqueta-inactivo">{{ $mes }}</span>
+        <span class="etiqueta etiqueta-pendiente">{{ $mes }}</span>
     @empty
-        ninguna, está al día
+        <span class="sub-estudiante">Ninguna, está al día</span>
     @endforelse
-</p>
+</div>
