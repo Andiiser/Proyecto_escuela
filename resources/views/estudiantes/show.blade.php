@@ -4,23 +4,29 @@
 
 @section('contenido')
     <div class="encabezado">
-        <h2>{{ $estudiante->nombre_completo }}
-            <span class="etiqueta etiqueta-{{ $estudiante->estado }}">{{ ucfirst($estudiante->estado) }}</span>
-        </h2>
+        <div class="persona">
+            <div class="avatar">{{ mb_substr($estudiante->nombres, 0, 1) }}{{ mb_substr($estudiante->apellidos, 0, 1) }}</div>
+            <div>
+                <h2>{{ $estudiante->nombre_completo }}
+                    <span class="etiqueta etiqueta-{{ $estudiante->estado }}">{{ ucfirst($estudiante->estado) }}</span>
+                </h2>
+                <p class="subtitulo">{{ $estudiante->tipo_documento }} {{ $estudiante->numero_documento }} · Acudiente: {{ $estudiante->acudiente->nombres }} {{ $estudiante->acudiente->apellidos }}</p>
+            </div>
+        </div>
         <div class="acciones">
-            <a href="{{ route('estudiantes.index') }}" class="btn btn-secundario">Volver</a>
-            <a href="{{ route('estudiantes.edit', $estudiante) }}" class="btn btn-secundario">Editar</a>
+            <a href="{{ route('estudiantes.index') }}" class="btn btn-secundario"><span class="material-symbols-outlined">arrow_back</span> Volver</a>
+            <a href="{{ route('estudiantes.edit', $estudiante) }}" class="btn btn-secundario"><span class="material-symbols-outlined">edit</span> Editar</a>
             @if ($estudiante->estado === 'activo')
                 <form method="POST" action="{{ route('estudiantes.estado', $estudiante) }}">
                     @csrf @method('PATCH')
                     <input type="hidden" name="estado" value="inactivo">
-                    <button type="submit" class="btn btn-peligro">Inactivar</button>
+                    <button type="submit" class="btn btn-peligro"><span class="material-symbols-outlined">person_off</span> Inactivar</button>
                 </form>
             @else
                 <form method="POST" action="{{ route('estudiantes.estado', $estudiante) }}">
                     @csrf @method('PATCH')
                     <input type="hidden" name="estado" value="activo">
-                    <button type="submit" class="btn btn-secundario">Activar</button>
+                    <button type="submit" class="btn btn-secundario"><span class="material-symbols-outlined">person_check</span> Activar</button>
                 </form>
             @endif
         </div>
@@ -53,16 +59,31 @@
 
     <div class="panel">
         <div class="encabezado">
-            <h3 style="margin:0">Matrículas</h3>
+            <h3>Matrículas</h3>
             @if ($estudiante->estado === 'activo')
-                <a href="{{ route('matriculas.create', ['estudiante' => $estudiante->id]) }}" class="btn btn-secundario btn-chico">+ Matricular</a>
+                <a href="{{ route('matriculas.create', ['estudiante' => $estudiante->id]) }}" class="btn btn-primario">
+                    <span class="material-symbols-outlined">how_to_reg</span> Matricular</a>
             @endif
         </div>
-        @forelse ($estudiante->matriculas->sortByDesc('anio_lectivo') as $matricula)
-            <p><a href="{{ route('matriculas.show', $matricula) }}" style="color:var(--azul-principal)">{{ $matricula->anio_lectivo }}: {{ $matricula->curso->nombre }}</a>
-                <span class="etiqueta etiqueta-{{ $matricula->estado }}">{{ ucfirst($matricula->estado) }}</span></p>
-        @empty
+        @if ($estudiante->matriculas->isEmpty())
             <p class="vacio">El estudiante aún no tiene matrículas.</p>
-        @endforelse
+        @else
+            <div class="tabla-scroll">
+                <table>
+                    <thead><tr><th>Año</th><th>Curso</th><th>Fecha</th><th>Estado</th><th></th></tr></thead>
+                    <tbody>
+                        @foreach ($estudiante->matriculas->sortByDesc('anio_lectivo') as $matricula)
+                            <tr>
+                                <td>{{ $matricula->anio_lectivo }}</td>
+                                <td>{{ $matricula->curso->nombre }}</td>
+                                <td>{{ $matricula->fecha_matricula->format('d/m/Y') }}</td>
+                                <td><span class="etiqueta etiqueta-{{ $matricula->estado }}">{{ ucfirst($matricula->estado) }}</span></td>
+                                <td><a href="{{ route('matriculas.show', $matricula) }}" class="enlace">Ver matrícula</a></td>
+                            </tr>
+                        @endforeach
+                    </tbody>
+                </table>
+            </div>
+        @endif
     </div>
 @endsection

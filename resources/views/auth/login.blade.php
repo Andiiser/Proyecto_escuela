@@ -4,15 +4,27 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Iniciar sesión - Sistema de registro institucional</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet">
     <link rel="stylesheet" href="{{ asset('css/app.css') }}">
 </head>
 <body>
-    <div class="login-fondo">
+    <header>
+        <div class="logo">
+            <span class="material-symbols-outlined">school</span>
+            <h1>Sistema de registro institucional</h1>
+        </div>
+        <p>{{ config('colegio.nombre') }}</p>
+    </header>
+
+    <div class="login-contenido">
         <form class="login-caja" method="POST" action="{{ url('/login') }}">
             @csrf
-            <h1>Iniciar sesión</h1>
-            <p>Sistema de registro institucional</p>
+            <div class="icono-login"><span class="material-symbols-outlined">lock</span></div>
+            <h2>Iniciar sesión</h2>
+            <p class="subtitulo">Ingrese con su correo y contraseña institucional.</p>
 
             @if (session('estado'))
                 <div class="alerta alerta-exito">{{ session('estado') }}</div>
@@ -36,8 +48,15 @@
                 <input type="checkbox" name="recordar"> Recordarme
             </label>
 
-            <button type="submit" class="btn btn-primario">Ingresar</button>
+            <button type="submit" class="btn btn-primario btn-bloque">
+                <span class="material-symbols-outlined">login</span> Ingresar
+            </button>
         </form>
     </div>
+
+    <footer>
+        <p>Sistema de registro institucional</p>
+        <p>Versión 1.0 · {{ now()->year }}</p>
+    </footer>
 </body>
 </html>

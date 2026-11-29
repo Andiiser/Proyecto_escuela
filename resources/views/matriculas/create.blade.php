@@ -4,8 +4,11 @@
 
 @section('contenido')
     <div class="encabezado">
-        <h2>Nueva matrícula</h2>
-        <a href="{{ route('matriculas.index') }}" class="btn btn-secundario">Volver</a>
+        <div>
+            <h2>Nueva matrícula</h2>
+            <p class="subtitulo">Inscriba a un estudiante activo en un curso para el año lectivo.</p>
+        </div>
+        <a href="{{ route('matriculas.index') }}" class="btn btn-secundario"><span class="material-symbols-outlined">arrow_back</span> Volver</a>
     </div>
 
     @if ($errors->any())
@@ -15,6 +18,7 @@
     <form method="POST" action="{{ route('matriculas.store') }}">
         @csrf
         <div class="panel">
+            <h3>Datos de la matrícula</h3>
             <div class="rejilla">
                 <div class="campo campo-ancho">
                     <label for="estudiante_id">Estudiante</label>
@@ -53,6 +57,9 @@
                 </div>
             </div>
         </div>
-        <button type="submit" class="btn btn-primario" style="width:auto">Registrar matrícula</button>
+        <div class="pie-formulario">
+            <a href="{{ route('matriculas.index') }}" class="btn btn-secundario">Cancelar</a>
+            <button type="submit" class="btn btn-primario"><span class="material-symbols-outlined">how_to_reg</span> Registrar matrícula</button>
+        </div>
     </form>
 @endsection

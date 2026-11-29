@@ -24,7 +24,8 @@ class EstudianteController extends Controller
         $buscar = trim((string) $request->query('buscar', ''));
         $estado = $request->query('estado', 'activo');
 
-        $estudiantes = Estudiante::with('acudiente')
+        $estudiantes = Estudiante::with(['acudiente', 'matriculas' => fn ($q) => $q
+                ->where('anio_lectivo', now()->year)->where('estado', 'activa')->with('curso')])
             ->when($buscar !== '', function ($consulta) use ($buscar) {
                 $consulta->where(function ($q) use ($buscar) {
                     $q->where('numero_documento', 'like', "%{$buscar}%")

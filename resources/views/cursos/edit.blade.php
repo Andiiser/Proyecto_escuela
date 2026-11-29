@@ -4,14 +4,17 @@
 
 @section('contenido')
     <div class="encabezado">
-        <h2>Editar curso {{ $curso->nombre }}</h2>
-        <a href="{{ route('cursos.index') }}" class="btn btn-secundario">Volver</a>
+        <h2>Editar curso {{ $curso->codigo }}</h2>
+        <a href="{{ route('cursos.index') }}" class="btn btn-secundario"><span class="material-symbols-outlined">arrow_back</span> Volver</a>
     </div>
 
     <form method="POST" action="{{ route('cursos.update', $curso) }}">
         @csrf
         @method('PUT')
         @include('cursos._formulario')
-        <button type="submit" class="btn btn-primario" style="width:auto">Guardar cambios</button>
+        <div class="pie-formulario">
+            <a href="{{ route('cursos.index') }}" class="btn btn-secundario">Cancelar</a>
+            <button type="submit" class="btn btn-primario"><span class="material-symbols-outlined">save</span> Guardar cambios</button>
+        </div>
     </form>
 @endsection

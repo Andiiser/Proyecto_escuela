@@ -3,6 +3,7 @@
 @endif
 
 <div class="panel">
+    <h3>Datos del curso</h3>
     <div class="rejilla">
         <div class="campo">
             <label for="grado">Grado</label>

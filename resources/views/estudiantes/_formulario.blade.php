@@ -71,7 +71,7 @@
 
 <div class="panel">
     <h3>Datos del acudiente</h3>
-    <p style="margin-top:-8px;color:var(--gris-texto);font-size:14px">Si el acudiente ya está registrado (mismo documento), se reutiliza y se actualizan sus datos.</p>
+    <p class="pista-form">Si el acudiente ya está registrado (mismo documento), se reutiliza y se actualizan sus datos.</p>
     <div class="rejilla">
         <div class="campo">
             <label for="acudiente_tipo_documento">Tipo de documento</label>
