@@ -47,4 +47,31 @@ class Matricula extends Model
     {
         return (float) $this->pagos()->sum('valor');
     }
+
+    /**
+     * Estado de cuenta de la matrícula según las tarifas de config/colegio.php.
+     * Devuelve lo que se debe pagar, lo pagado, el saldo y los meses de pensión pendientes.
+     */
+    public function estadoDeCuenta(): array
+    {
+        $pagos = $this->pagos;
+        $meses = config('colegio.meses_pension');
+
+        $totalMatricula = (float) config('colegio.valor_matricula');
+        $totalPensiones = (float) config('colegio.valor_pension') * count($meses);
+
+        $pagadoMatricula = (float) $pagos->where('concepto', 'matricula')->sum('valor');
+        $pagadoPensiones = (float) $pagos->where('concepto', 'pension')->sum('valor');
+        $mesesPagados = $pagos->where('concepto', 'pension')->pluck('periodo')->all();
+
+        return [
+            'total_a_pagar' => $totalMatricula + $totalPensiones,
+            'total_pagado' => $pagadoMatricula + $pagadoPensiones,
+            'otros_pagos' => (float) $pagos->where('concepto', 'otro')->sum('valor'),
+            'saldo' => max(0, $totalMatricula - $pagadoMatricula) + max(0, $totalPensiones - $pagadoPensiones),
+            'matricula_pagada' => $pagadoMatricula >= $totalMatricula,
+            'meses_pagados' => array_values(array_intersect($meses, $mesesPagados)),
+            'meses_pendientes' => array_values(array_diff($meses, $mesesPagados)),
+        ];
+    }
 }

@@ -38,10 +38,39 @@
     </div>
 
     <div class="panel">
-        <h3>Pagos</h3>
-        <p><strong>Total pagado:</strong> ${{ number_format($matricula->pagos->sum('valor'), 0, ',', '.') }}</p>
+        <div class="encabezado">
+            <h3 style="margin:0">Estado de cuenta</h3>
+            @if ($matricula->estado === 'activa')
+                <a href="{{ route('pagos.create', ['matricula' => $matricula->id]) }}" class="btn btn-primario btn-chico" style="width:auto">+ Registrar pago</a>
+            @endif
+        </div>
+        @include('pagos._estado_cuenta', ['cuenta' => $matricula->estadoDeCuenta()])
+    </div>
+
+    <div class="panel">
+        <h3>Pagos registrados</h3>
         @if ($matricula->pagos->isEmpty())
             <p class="vacio">Aún no hay pagos registrados para esta matrícula.</p>
+        @else
+            <div class="tabla-contenedor">
+                <table>
+                    <thead>
+                        <tr><th>Recibo</th><th>Fecha</th><th>Concepto</th><th>Método</th><th>Valor</th><th></th></tr>
+                    </thead>
+                    <tbody>
+                        @foreach ($matricula->pagos->sortByDesc('fecha_pago') as $pago)
+                            <tr>
+                                <td>{{ $pago->numero_recibo }}</td>
+                                <td>{{ $pago->fecha_pago->format('d/m/Y') }}</td>
+                                <td>{{ $pago->descripcion }}</td>
+                                <td>{{ ucfirst($pago->metodo_pago) }}</td>
+                                <td>${{ number_format($pago->valor, 0, ',', '.') }}</td>
+                                <td><a href="{{ route('pagos.show', $pago) }}" class="btn btn-secundario btn-chico">Recibo</a></td>
+                            </tr>
+                        @endforeach
+                    </tbody>
+                </table>
+            </div>
         @endif
     </div>
 @endsection

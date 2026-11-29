@@ -4,6 +4,7 @@ use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\CursoController;
 use App\Http\Controllers\EstudianteController;
 use App\Http\Controllers\MatriculaController;
+use App\Http\Controllers\PagoController;
 use App\Http\Controllers\PanelController;
 use App\Http\Controllers\UsuarioController;
 use Illuminate\Support\Facades\Route;
@@ -30,6 +31,8 @@ Route::middleware('auth')->group(function () {
         Route::resource('matriculas', MatriculaController::class)->only(['index', 'create', 'store', 'show']);
         Route::patch('matriculas/{matricula}/estado', [MatriculaController::class, 'cambiarEstado'])
             ->name('matriculas.estado');
+
+        Route::resource('pagos', PagoController::class)->only(['index', 'create', 'store', 'show']);
     });
 
     // Solo administradores
