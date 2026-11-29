@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Auth\LoginController;
+use App\Http\Controllers\EstudianteController;
 use App\Http\Controllers\PanelController;
 use App\Http\Controllers\UsuarioController;
 use Illuminate\Support\Facades\Route;
@@ -17,6 +18,13 @@ Route::middleware('auth')->group(function () {
     Route::redirect('/', '/panel');
     Route::get('/panel', PanelController::class)->name('panel');
     Route::post('/logout', [LoginController::class, 'cerrarSesion'])->name('logout');
+
+    // Estudiantes y acudientes: admin y secretaria
+    Route::middleware('rol:admin,secretaria')->group(function () {
+        Route::resource('estudiantes', EstudianteController::class)->except('destroy');
+        Route::patch('estudiantes/{estudiante}/estado', [EstudianteController::class, 'cambiarEstado'])
+            ->name('estudiantes.estado');
+    });
 
     // Solo administradores
     Route::middleware('rol:admin')->group(function () {

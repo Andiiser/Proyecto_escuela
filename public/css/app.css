@@ -55,3 +55,32 @@ th { background: var(--azul-claro); color: var(--azul-principal); }
 .alerta { padding: 10px 12px; border-radius: 8px; font-size: 14px; margin-bottom: 16px; }
 .alerta-error { background: #fee2e2; color: #991b1b; }
 .alerta-exito { background: #dcfce7; color: #166534; }
+
+/* Formularios y listados de módulos */
+.encabezado { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+.encabezado h2 { margin: 0; }
+.btn-secundario { background: var(--blanco); color: var(--azul-principal); border: 1px solid var(--azul-principal); }
+.btn-peligro { background: var(--blanco); color: var(--rojo); border: 1px solid var(--rojo); }
+.btn-chico { padding: 6px 12px; font-size: 13px; }
+.filtros { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+.filtros input, .filtros select { padding: 9px 12px; border: 1px solid var(--gris-borde); border-radius: 8px; font: inherit; }
+.filtros input { flex: 1; min-width: 200px; }
+.panel { background: var(--blanco); border: 1px solid var(--gris-borde); border-radius: 10px; padding: 20px; margin-bottom: 16px; }
+.panel h3 { margin: 0 0 16px; color: var(--azul-principal); font-size: 17px; }
+.rejilla { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px 16px; }
+.campo input, .campo select, .campo textarea { width: 100%; padding: 10px 12px; border: 1px solid var(--gris-borde); border-radius: 8px; font: inherit; background: var(--blanco); }
+.campo .error { color: var(--rojo); font-size: 13px; margin-top: 4px; display: block; }
+.campo-ancho { grid-column: 1 / -1; }
+.acciones { display: flex; gap: 8px; flex-wrap: wrap; }
+.dato span { display: block; font-size: 13px; color: var(--gris-texto); }
+.dato strong { font-weight: 500; }
+.etiqueta-activo { background: #dcfce7; color: #166534; }
+.etiqueta-inactivo { background: #fef3c7; color: #92400e; }
+.etiqueta-retirado { background: #fee2e2; color: #991b1b; }
+.tabla-contenedor { overflow-x: auto; }
+.vacio { text-align: center; color: var(--gris-texto); padding: 24px; }
+.paginacion { margin-top: 16px; }
+.paginacion ul { list-style: none; display: flex; gap: 8px; padding: 0; }
+.paginacion li a, .paginacion li span { color: var(--azul-principal); display: inline-block; padding: 6px 12px; border: 1px solid var(--gris-borde); border-radius: 8px; background: var(--blanco); }
+.paginacion li.active span { background: var(--azul-principal); color: var(--blanco); }
+.paginacion li.disabled span { color: var(--gris-texto); }

@@ -26,12 +26,16 @@
 
     <nav class="menu">
         <a href="{{ route('panel') }}" class="{{ request()->routeIs('panel') ? 'activo' : '' }}">Inicio</a>
+        <a href="{{ route('estudiantes.index') }}" class="{{ request()->routeIs('estudiantes.*') ? 'activo' : '' }}">Estudiantes</a>
         @if (auth()->user()->esAdmin())
             <a href="{{ route('usuarios.index') }}" class="{{ request()->routeIs('usuarios.*') ? 'activo' : '' }}">Usuarios</a>
         @endif
     </nav>
 
     <main>
+        @if (session('estado'))
+            <div class="alerta alerta-exito">{{ session('estado') }}</div>
+        @endif
         @yield('contenido')
     </main>
 </body>
