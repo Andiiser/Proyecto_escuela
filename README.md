@@ -1,58 +1,49 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Sistema de registro institucional
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Sistema web para registrar estudiantes y acudientes, matricularlos en cursos, controlar los pagos de matrícula y pensiones y generar reportes por salón, con una API REST para la aplicación móvil.
 
-## About Laravel
+| Campo | Detalle |
+|---|---|
+| Autora y responsable del proyecto | Andrea Camila Serna Sierra |
+| Programa | Análisis y Desarrollo de Software (ADSO) · SENA |
+| Ficha | 3235883 |
+| Evidencia | GA8-220501096-AA1-EV01 · Desarrollar software a partir de la integración de sus módulos componentes |
+| Institución (caso de estudio) | I.E. Manuel José del Castillo |
+| Repositorio | https://github.com/Andiiser/Proyecto_escuela (rama `laravel`) |
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Módulos
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+- **Autenticación:** inicio de sesión con roles administrador y secretaria.
+- **Estudiantes y acudientes:** registro, edición, ficha y cambio de estado.
+- **Cursos y matrículas:** cursos por año lectivo y matrícula de estudiantes.
+- **Pagos:** registro de pagos, estado de cuenta y recibo.
+- **Reportes:** listado de estudiantes por salón.
+- **API REST:** servicios para la aplicación móvil con Laravel Sanctum (ver [docs/API.md](docs/API.md)).
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## Tecnologías
 
-## Learning Laravel
+PHP 8.5, Laravel 13 (MVC), MySQL, plantillas Blade, Laravel Sanctum y PHPUnit.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+## Instalación (Windows)
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
-
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
-
-## Agentic Development
-
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
-
-```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+```powershell
+composer install
+copy .env.example .env      # luego configurar DB_CONNECTION=mysql, DB_DATABASE=sistema_registro, DB_USERNAME y DB_PASSWORD
+php artisan key:generate
+php artisan migrate --seed
+php -S 127.0.0.1:8000 -t public
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+Usuarios de prueba creados por el seeder: `admin@colegio.test` y `secretaria@colegio.test` (contraseña `password`).
 
-## Contributing
+## Pruebas
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+```powershell
+php artisan test
+```
 
-## Code of Conduct
+## Autoría y créditos
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
-
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+- **Andrea Camila Serna Sierra:** autora y responsable del proyecto. Análisis y requisitos, diseño del sistema, prototipo HTML/CSS/JS (rama `main`), base de datos, creación del proyecto Laravel, desarrollo de los módulos paso a paso, ejecución de pruebas y entrega de la evidencia.
+- **Claude (Anthropic), asistente de IA:** guió el desarrollo y proporcionó, bajo la dirección de la autora, el código de referencia de los módulos y las pruebas, que ella escribió en el proyecto, ejecutó y verificó paso a paso, además de la base de la documentación.
+- **Laravel:** la estructura base del proyecto proviene del esqueleto oficial de Laravel, software de código abierto con licencia [MIT](https://opensource.org/licenses/MIT).

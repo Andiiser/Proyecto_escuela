@@ -2,6 +2,8 @@
 
 API para la aplicación móvil (APK). Responde siempre en JSON.
 
+Proyecto de Andrea Camila Serna Sierra (ADSO · SENA, ficha 3235883).
+
 - **URL base (desarrollo):** `http://127.0.0.1:8000/api`
 - **Autenticación:** token de Laravel Sanctum. Después de iniciar sesión, cada petición debe llevar los encabezados:
   - `Authorization: Bearer {token}`

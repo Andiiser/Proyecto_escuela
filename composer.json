@@ -2,9 +2,15 @@
     "$schema": "https://getcomposer.org/schema.json",
     "name": "laravel/laravel",
     "type": "project",
-    "description": "The skeleton application for the Laravel framework.",
+    "description": "Sistema de registro institucional (estudiantes, matrículas y pagos) - Evidencia SENA ADSO GA8-220501096-AA1-EV01.",
     "keywords": ["laravel", "framework"],
     "license": "MIT",
+    "authors": [
+        {
+            "name": "Andrea Camila Serna Sierra",
+            "role": "Autora y responsable del proyecto"
+        }
+    ],
     "require": {
         "php": "^8.3",
         "laravel/framework": "^13.17",
