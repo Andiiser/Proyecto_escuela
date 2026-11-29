@@ -241,7 +241,7 @@ footer p { margin: 0; }
 }
 .btn-icono:hover { background: #f5f6f8; }
 .btn-icono .material-symbols-outlined { font-size: 18px; }
-.enlace { color: var(--azul-principal); font-weight: 600; }
+.enlace { color: var(--azul-principal); font-weight: 600; white-space: nowrap; }
 .enlace:hover { text-decoration: underline; }
 
 /* TABLAS */

@@ -37,6 +37,8 @@
                     <span class="material-symbols-outlined">how_to_reg</span> Matrículas</a></li>
                 <li class="{{ request()->routeIs('pagos.*') ? 'activo' : '' }}"><a href="{{ route('pagos.index') }}">
                     <span class="material-symbols-outlined">payments</span> Pagos y pensiones</a></li>
+                <li class="{{ request()->routeIs('reportes.*') ? 'activo' : '' }}"><a href="{{ route('reportes.salon') }}">
+                    <span class="material-symbols-outlined">bar_chart</span> Listados por salón</a></li>
             </ul>
 
             @if (auth()->user()->esAdmin())

@@ -5,6 +5,7 @@ use App\Http\Controllers\CursoController;
 use App\Http\Controllers\EstudianteController;
 use App\Http\Controllers\MatriculaController;
 use App\Http\Controllers\PagoController;
+use App\Http\Controllers\ReporteController;
 use App\Http\Controllers\PanelController;
 use App\Http\Controllers\UsuarioController;
 use Illuminate\Support\Facades\Route;
@@ -33,6 +34,8 @@ Route::middleware('auth')->group(function () {
             ->name('matriculas.estado');
 
         Route::resource('pagos', PagoController::class)->only(['index', 'create', 'store', 'show']);
+
+        Route::get('reportes/salon', [ReporteController::class, 'salon'])->name('reportes.salon');
     });
 
     // Solo administradores

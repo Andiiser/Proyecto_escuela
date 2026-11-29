@@ -21,9 +21,9 @@
                 <span class="material-symbols-outlined">payments</span>
                 <p>Registrar pago</p>
             </a>
-            <a class="acceso" href="{{ route('pagos.index') }}">
-                <span class="material-symbols-outlined">list</span>
-                <p>Ver pagos del mes</p>
+            <a class="acceso" href="{{ route('reportes.salon') }}">
+                <span class="material-symbols-outlined">bar_chart</span>
+                <p>Generar reporte</p>
             </a>
         </div>
     </section>

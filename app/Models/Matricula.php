@@ -74,4 +74,45 @@ class Matricula extends Model
             'meses_pendientes' => array_values(array_diff($meses, $mesesPagados)),
         ];
     }
+
+    /** Número de cada mes, para saber qué pensiones ya debían estar pagadas. */
+    private const NUMERO_MES = [
+        'Enero' => 1, 'Febrero' => 2, 'Marzo' => 3, 'Abril' => 4, 'Mayo' => 5, 'Junio' => 6,
+        'Julio' => 7, 'Agosto' => 8, 'Septiembre' => 9, 'Octubre' => 10, 'Noviembre' => 11, 'Diciembre' => 12,
+    ];
+
+    /**
+     * Pensiones pendientes cuyo mes ya pasó o está en curso (se cuentan como vencidas).
+     * En años anteriores todas las pendientes están vencidas; en años futuros ninguna.
+     */
+    public function mesesVencidos(?array $cuenta = null): array
+    {
+        $cuenta ??= $this->estadoDeCuenta();
+        $hoy = now();
+
+        if ($this->anio_lectivo > $hoy->year) {
+            return [];
+        }
+
+        return array_values(array_filter(
+            $cuenta['meses_pendientes'],
+            fn (string $mes) => $this->anio_lectivo < $hoy->year || (self::NUMERO_MES[$mes] ?? 13) <= $hoy->month,
+        ));
+    }
+
+    /**
+     * Estado de pago para reportes: "al_dia", "pendiente" (1 mes vencido o matrícula sin pagar)
+     * o "vencido" (2 o más meses vencidos).
+     */
+    public function estadoDePago(?array $cuenta = null): string
+    {
+        $cuenta ??= $this->estadoDeCuenta();
+        $vencidos = count($this->mesesVencidos($cuenta));
+
+        if ($vencidos >= 2) {
+            return 'vencido';
+        }
+
+        return ($vencidos === 1 || ! $cuenta['matricula_pagada']) ? 'pendiente' : 'al_dia';
+    }
 }
