@@ -1,7 +1,9 @@
 <?php
 
 use App\Http\Controllers\Auth\LoginController;
+use App\Http\Controllers\CursoController;
 use App\Http\Controllers\EstudianteController;
+use App\Http\Controllers\MatriculaController;
 use App\Http\Controllers\PanelController;
 use App\Http\Controllers\UsuarioController;
 use Illuminate\Support\Facades\Route;
@@ -24,10 +26,15 @@ Route::middleware('auth')->group(function () {
         Route::resource('estudiantes', EstudianteController::class)->except('destroy');
         Route::patch('estudiantes/{estudiante}/estado', [EstudianteController::class, 'cambiarEstado'])
             ->name('estudiantes.estado');
+
+        Route::resource('matriculas', MatriculaController::class)->only(['index', 'create', 'store', 'show']);
+        Route::patch('matriculas/{matricula}/estado', [MatriculaController::class, 'cambiarEstado'])
+            ->name('matriculas.estado');
     });
 
     // Solo administradores
     Route::middleware('rol:admin')->group(function () {
         Route::get('/usuarios', [UsuarioController::class, 'index'])->name('usuarios.index');
+        Route::resource('cursos', CursoController::class)->except(['show', 'destroy']);
     });
 });

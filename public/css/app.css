@@ -84,3 +84,7 @@ th { background: var(--azul-claro); color: var(--azul-principal); }
 .paginacion li a, .paginacion li span { color: var(--azul-principal); display: inline-block; padding: 6px 12px; border: 1px solid var(--gris-borde); border-radius: 8px; background: var(--blanco); }
 .paginacion li.active span { background: var(--azul-principal); color: var(--blanco); }
 .paginacion li.disabled span { color: var(--gris-texto); }
+
+.etiqueta-activa { background: #dcfce7; color: #166534; }
+.etiqueta-finalizada { background: var(--azul-claro); color: var(--azul-principal); }
+.etiqueta-cancelada { background: #fee2e2; color: #991b1b; }

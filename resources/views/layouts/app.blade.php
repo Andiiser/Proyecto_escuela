@@ -27,7 +27,9 @@
     <nav class="menu">
         <a href="{{ route('panel') }}" class="{{ request()->routeIs('panel') ? 'activo' : '' }}">Inicio</a>
         <a href="{{ route('estudiantes.index') }}" class="{{ request()->routeIs('estudiantes.*') ? 'activo' : '' }}">Estudiantes</a>
+        <a href="{{ route('matriculas.index') }}" class="{{ request()->routeIs('matriculas.*') ? 'activo' : '' }}">Matrículas</a>
         @if (auth()->user()->esAdmin())
+            <a href="{{ route('cursos.index') }}" class="{{ request()->routeIs('cursos.*') ? 'activo' : '' }}">Cursos</a>
             <a href="{{ route('usuarios.index') }}" class="{{ request()->routeIs('usuarios.*') ? 'activo' : '' }}">Usuarios</a>
         @endif
     </nav>
@@ -35,6 +37,9 @@
     <main>
         @if (session('estado'))
             <div class="alerta alerta-exito">{{ session('estado') }}</div>
+        @endif
+        @if ($errors->has('estado'))
+            <div class="alerta alerta-error">{{ $errors->first('estado') }}</div>
         @endif
         @yield('contenido')
     </main>

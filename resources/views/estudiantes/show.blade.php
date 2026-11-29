@@ -52,9 +52,15 @@
     </div>
 
     <div class="panel">
-        <h3>Matrículas</h3>
-        @forelse ($estudiante->matriculas as $matricula)
-            <p>{{ $matricula->anio_lectivo }}: {{ $matricula->curso->nombre }} ({{ $matricula->estado }})</p>
+        <div class="encabezado">
+            <h3 style="margin:0">Matrículas</h3>
+            @if ($estudiante->estado === 'activo')
+                <a href="{{ route('matriculas.create', ['estudiante' => $estudiante->id]) }}" class="btn btn-secundario btn-chico">+ Matricular</a>
+            @endif
+        </div>
+        @forelse ($estudiante->matriculas->sortByDesc('anio_lectivo') as $matricula)
+            <p><a href="{{ route('matriculas.show', $matricula) }}" style="color:var(--azul-principal)">{{ $matricula->anio_lectivo }}: {{ $matricula->curso->nombre }}</a>
+                <span class="etiqueta etiqueta-{{ $matricula->estado }}">{{ ucfirst($matricula->estado) }}</span></p>
         @empty
             <p class="vacio">El estudiante aún no tiene matrículas.</p>
         @endforelse
